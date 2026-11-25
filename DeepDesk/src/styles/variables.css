@@ -1,0 +1,237 @@
+
+/* =====================================
+   DEEPDESK - DESIGN TOKENS
+===================================== */
+
+
+/* =====================================
+   1. BRAND COLORS
+===================================== */
+
+:root {
+
+    /* Main brand */
+    --color-lime: #83D957;
+    --color-soft-lime: #B9E66B;
+    --color-forest: #287C46;
+    --color-sage: #829B83;
+
+    /* Typography */
+    --font-family-base: "Inter", sans-serif;
+
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+
+    --line-height-tight: 1.25;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+
+    /* Spacing */
+    --spacing-1: 0.25rem;
+    --spacing-2: 0.5rem;
+    --spacing-3: 0.75rem;
+    --spacing-4: 1rem;
+    --spacing-5: 1.25rem;
+    --spacing-6: 1.5rem;
+    --spacing-8: 2rem;
+    --spacing-10: 2.5rem;
+    --spacing-12: 3rem;
+    --spacing-16: 4rem;
+
+    /* Border radius */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.625rem;
+    --radius-lg: 0.875rem;
+    --radius-xl: 1.125rem;
+    --radius-2xl: 1.5rem;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
+    --shadow-md: 0 4px 12px rgb(0 0 0 / 8%);
+    --shadow-lg: 0 8px 24px rgb(0 0 0 / 10%);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 350ms ease;
+
+    /* Layout */
+    --content-max-width: 1200px;
+
+    --page-padding-mobile: 1rem;
+    --page-padding-tablet: 1.5rem;
+    --page-padding-desktop: 2rem;
+
+    /* Interaction */
+    --touch-target-min: 44px;
+
+}
+
+
+/* =====================================
+   2. LIGHT THEME
+===================================== */
+
+:root,
+[data-theme="light"] {
+
+    color-scheme: light;
+
+    /* Backgrounds */
+    --color-background: #F7F9F4;
+    --color-surface: #FFFFFF;
+    --color-surface-secondary: #E8EFE5;
+
+    /* Text */
+    --color-text-primary: #242B25;
+    --color-text-secondary: #667368;
+    --color-text-muted: #929D93;
+    --color-text-inverse: #FFFFFF;
+
+    /* Brand */
+    --color-primary: #287C46;
+    --color-primary-hover: #20683A;
+    --color-primary-soft: #E8EFE5;
+
+    --color-accent: #83D957;
+    --color-accent-soft: #F0F8E9;
+
+    /* Borders */
+    --color-border: #E1E8DE;
+    --color-border-strong: #C8D4C5;
+
+    /* Status */
+    --color-success: #287C46;
+    --color-success-soft: #E8EFE5;
+
+    --color-warning: #C18A35;
+    --color-warning-soft: #FBF2DF;
+
+    --color-danger: #C65353;
+    --color-danger-soft: #FBEAEA;
+
+    --color-neutral: #829B83;
+    --color-neutral-soft: #EDF1EC;
+
+}
+
+
+/* =====================================
+   3. DARK THEME
+===================================== */
+
+[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    /* Backgrounds */
+    --color-background: #171D18;
+    --color-surface: #222B23;
+    --color-surface-secondary: #2C382D;
+
+    /* Text */
+    --color-text-primary: #F0F4ED;
+    --color-text-secondary: #B1BDB0;
+    --color-text-muted: #829083;
+    --color-text-inverse: #171D18;
+
+    /* Brand */
+    --color-primary: #83D957;
+    --color-primary-hover: #A1E77C;
+    --color-primary-soft: #2C422E;
+
+    --color-accent: #B9E66B;
+    --color-accent-soft: #34432B;
+
+    /* Borders */
+    --color-border: #364137;
+    --color-border-strong: #4B5B4B;
+
+    /* Status */
+    --color-success: #83D957;
+    --color-success-soft: #2C422E;
+
+    --color-warning: #E5B65D;
+    --color-warning-soft: #493A25;
+
+    --color-danger: #E77979;
+    --color-danger-soft: #492B2B;
+
+    --color-neutral: #A1B5A0;
+    --color-neutral-soft: #303C32;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 15%);
+    --shadow-md: 0 4px 12px rgb(0 0 0 / 20%);
+    --shadow-lg: 0 8px 24px rgb(0 0 0 / 30%);
+
+}
+
+
+/* =====================================
+   4. AUTOMATIC THEME
+===================================== */
+
+/*
+   Prima che JavaScript venga eseguito,
+   il browser utilizza il tema del dispositivo.
+
+   Dopo l'inizializzazione, theme.js
+   applica data-theme="light" oppure "dark".
+*/
+
+@media (prefers-color-scheme: dark) {
+
+    :root:not([data-theme]) {
+
+        color-scheme: dark;
+
+        --color-background: #171D18;
+        --color-surface: #222B23;
+        --color-surface-secondary: #2C382D;
+
+        --color-text-primary: #F0F4ED;
+        --color-text-secondary: #B1BDB0;
+        --color-text-muted: #829083;
+        --color-text-inverse: #171D18;
+
+        --color-primary: #83D957;
+        --color-primary-hover: #A1E77C;
+        --color-primary-soft: #2C422E;
+
+        --color-accent: #B9E66B;
+        --color-accent-soft: #34432B;
+
+        --color-border: #364137;
+        --color-border-strong: #4B5B4B;
+
+        --color-success: #83D957;
+        --color-success-soft: #2C422E;
+
+        --color-warning: #E5B65D;
+        --color-warning-soft: #493A25;
+
+        --color-danger: #E77979;
+        --color-danger-soft: #492B2B;
+
+        --color-neutral: #A1B5A0;
+        --color-neutral-soft: #303C32;
+
+        --shadow-sm: 0 1px 2px rgb(0 0 0 / 15%);
+        --shadow-md: 0 4px 12px rgb(0 0 0 / 20%);
+        --shadow-lg: 0 8px 24px rgb(0 0 0 / 30%);
+
+    }
+
+}

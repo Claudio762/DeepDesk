@@ -1,0 +1,122 @@
+.bottom-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+
+    width: 100%;
+
+    padding: 10px 20px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+
+    border-top: 1px solid
+        color-mix(in srgb, currentColor 10%, transparent);
+
+    background: var(--color-background, #F7F9F4);
+}
+
+.bottom-nav-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 8px;
+
+    width: 100%;
+    max-width: 680px;
+
+    margin-inline: auto;
+}
+
+.bottom-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 8px 6px;
+
+    border: 0;
+    border-radius: 12px;
+
+    background: transparent;
+    color: inherit;
+
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
+}
+
+.bottom-nav-label {
+    overflow: hidden;
+
+    max-width: 100%;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bottom-nav-item.is-active {
+    background: color-mix(
+        in srgb,
+        var(--color-primary, #83D957) 18%,
+        transparent
+    );
+
+    color: var(--color-text, #242B25);
+    font-weight: 700;
+}
+
+.bottom-nav-item:hover {
+    background: color-mix(
+        in srgb,
+        currentColor 7%,
+        transparent
+    );
+}
+
+.bottom-nav-item.is-active:hover {
+    background: color-mix(
+        in srgb,
+        var(--color-primary, #83D957) 25%,
+        transparent
+    );
+}
+
+.bottom-nav-item:active {
+    transform: scale(0.97);
+}
+
+.bottom-nav-item:focus-visible {
+    outline: 2px solid var(--color-primary, #83D957);
+    outline-offset: 3px;
+}
+
+@media (max-width: 400px) {
+    .bottom-nav {
+        padding-inline: 8px;
+    }
+    .bottom-nav-list {
+        gap: 4px;
+    }
+    .bottom-nav-item {
+        min-height: 46px;
+        padding-inline: 3px;
+        font-size: 0.72rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bottom-nav-item {
+        transition: none;
+    }
+
+}

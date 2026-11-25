@@ -1,0 +1,53 @@
+.app-header {
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 72px;
+
+    padding: 0 24px;
+
+    border-bottom: 1px solid
+        color-mix(in srgb, currentColor 10%, transparent);
+
+    background: var(--color-background, transparent);
+}
+
+.app-logo {
+    display: inline-flex;
+    align-items: center;
+
+    color: inherit;
+    text-decoration: none;
+
+    font-family: inherit;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+
+    transition: opacity 180ms ease;
+}
+
+.app-logo:hover {
+    opacity: 0.75;
+}
+
+.app-logo:focus-visible {
+    outline: 2px solid var(--color-primary, #83D957);
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+@media (max-width: 600px) {
+    .app-header {
+        min-height: 62px;
+        padding-inline: 18px;
+    }
+    .app-logo {
+        font-size: 1.2rem;
+    }
+}
