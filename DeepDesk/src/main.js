@@ -1,5 +1,5 @@
 import './styles/variables.css';
-import './styles/global.css';
+import './styles/globals.css';
 import './styles/layout.css';
 import './styles/components.css';
 import './styles/header.css';
