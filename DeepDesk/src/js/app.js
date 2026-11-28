@@ -1,5 +1,10 @@
 import { getPages } from './pages.js';
 import { initializeRouter } from './router.js';
+import { initializeModalManager } from './components/modal-manager.js';
+import { initializeToastManager } from './components/toast-manager.js';
+import { initializeTabsManager } from './components/tabs-manager.js';
+import { initializeDropdownManager } from './components/dropdown-manager.js';
+import { initializeCalendarManager } from './components/calendar-manager.js';
 
 function getAppRoot() {
 
@@ -114,6 +119,11 @@ function initializeApp() {
         renderPage(page);
     });
     handleNavigationClicks(router);
+    initializeModalManager();
+    initializeToastManager();
+    initializeDropdownManager();
+    initializeTabsManager();
+    initializeCalendarManager();
 
     return app;
 
