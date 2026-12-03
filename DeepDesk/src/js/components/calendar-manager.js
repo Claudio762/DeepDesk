@@ -14,10 +14,7 @@ import {
 import { addEvent, getEvents } from '../utils/event-store.js';
 import { openModal, closeModal } from './modal-manager.js';
 import { showToast } from './toast-manager.js';
-import {
-    changeMonth,
-    getMonthKey
-} from '../utils/date.js';
+
 
 import {
     createCalendarContent,
