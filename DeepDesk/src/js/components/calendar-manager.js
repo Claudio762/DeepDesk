@@ -11,7 +11,6 @@ import {
     getDateKey
 } from '../utils/date.js';
 
-import { addEvent, getEvents } from '../utils/event-store.js';
 import { openModal, closeModal } from './modal-manager.js';
 import { showToast } from './toast-manager.js';
 
