@@ -1,4 +1,5 @@
 import { createCalendar } from '../components/calendar.js';
+import { getEvents } from '../utils/event-store.js';
 
 export function renderCalendarPage() {
     return `
@@ -14,7 +15,9 @@ export function renderCalendarPage() {
             </div>
 
             <div class="calendar-content">
-                ${createCalendar()}
+                ${createCalendar({
+                    events: getEvents()
+                })}
             </div>
         </section>
     `;

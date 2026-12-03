@@ -588,3 +588,100 @@
         font-size: 0.7rem;
     }
 }
+
+/* Calendar Events */
+
+.calendar-events {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border, #E8EFE5);
+}
+
+.calendar-events-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.calendar-events-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.calendar-events-header p {
+    margin: 0.3rem 0 0;
+    color: var(--color-text-secondary, #829B83);
+    font-size: 0.85rem;
+    text-transform: capitalize;
+}
+
+.calendar-events-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: var(--color-surface-hover, #E8EFE5);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.calendar-events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.calendar-event {
+    display: flex;
+    align-items: stretch;
+    gap: 0.85rem;
+    padding: 0.9rem;
+    border: 1px solid var(--color-border, #E8EFE5);
+    border-radius: var(--radius-md, 10px);
+    background: var(--color-background, #F7F9F4);
+}
+
+.calendar-event-indicator {
+    width: 4px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--color-primary, #83D957);
+}
+
+.calendar-event-info {
+    min-width: 0;
+}
+
+.calendar-event-info h4 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.calendar-event-info p {
+    margin: 0.35rem 0 0;
+    color: var(--color-text-secondary, #829B83);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.calendar-events-empty {
+    padding: 1.5rem 1rem;
+    border: 1px dashed var(--color-border, #E8EFE5);
+    border-radius: var(--radius-md, 10px);
+    text-align: center;
+}
+
+.calendar-events-empty p {
+    margin: 0;
+    color: var(--color-text-secondary, #829B83);
+    font-size: 0.85rem;
+}

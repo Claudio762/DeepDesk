@@ -4,6 +4,8 @@ import {
     formatMonth
 } from '../utils/date.js';
 
+import { createModal } from './modal.js';
+
 function createDayCell(day, events) {
     const dayEvents = events.filter(
         (event) => event.date === day.key
@@ -36,6 +38,69 @@ function createDayCell(day, events) {
                 ${eventIndicators}
             </span>
         </button>
+    `;
+}
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[character]);
+}
+
+export function createCalendarEvents(date, events = []) {
+    const dateKey = typeof date === 'string'
+        ? date
+        : getDateKey(date);
+
+    const dayEvents = events.filter(
+        (event) => event.date === dateKey
+    );
+
+    const formattedDate = new Intl.DateTimeFormat('it-IT', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+    }).format(new Date(`${dateKey}T12:00:00`));
+
+    const eventContent = dayEvents.length
+        ? dayEvents.map((event) => `
+            <article class="calendar-event" data-event-id="${escapeHTML(event.id)}">
+                <div class="calendar-event-indicator"></div>
+
+                <div class="calendar-event-info">
+                    <h4>${escapeHTML(event.title)}</h4>
+                    ${event.description
+                        ? `<p>${escapeHTML(event.description)}</p>`
+                        : ''}
+                </div>
+            </article>
+        `).join('')
+        : `
+            <div class="calendar-events-empty">
+                <p>Nessun impegno programmato per questa giornata.</p>
+            </div>
+        `;
+
+    return `
+        <section class="calendar-events">
+            <div class="calendar-events-header">
+                <div>
+                    <h3>Impegni</h3>
+                    <p>${escapeHTML(formattedDate)}</p>
+                </div>
+                <span class="calendar-events-count">
+                    ${dayEvents.length}
+                </span>
+            </div>
+
+            <div class="calendar-events-list">
+                ${eventContent}
+            </div>
+        </section>
     `;
 }
 
@@ -120,12 +185,64 @@ export function createCalendar({
     className = ''
 } = {}) {
     return `
-        <div
-            class="calendar ${className}"
-            data-calendar
-            data-current-month="${getMonthKey(date)}"
-        >
-            ${createCalendarContent(date, events)}
-        </div>
+    <div
+        class="calendar ${className}"
+        data-calendar
+        data-current-month="${getMonthKey(date)}"
+        data-selected-date="${getDateKey(date)}"
+    >
+        ${createCalendarContent(date, events)}
+
+        ${createCalendarEvents(date, events)}
+    </div>
+
+    ${createModal({
+        id: 'calendar-event-modal',
+        title: 'Nuovo impegno',
+        description: 'Aggiungi un evento al tuo calendario.',
+        content: `
+            <form class="calendar-event-form" data-calendar-event-form>
+                <div class="input-group">
+                    <label for="calendar-event-title">Titolo</label>
+                    <input
+                        class="input"
+                        id="calendar-event-title"
+                        name="title"
+                        type="text"
+                        placeholder="Es. Sessione di studio"
+                        maxlength="80"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="calendar-event-description">Descrizione</label>
+                    <textarea
+                        class="input"
+                        id="calendar-event-description"
+                        name="description"
+                        placeholder="Aggiungi qualche dettaglio..."
+                        rows="3"
+                        maxlength="300"
+                    ></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="calendar-event-date">Data</label>
+                    <input
+                        class="input"
+                        id="calendar-event-date"
+                        name="date"
+                        type="date"
+                        required
+                    >
+                </div>
+
+                <button class="button button-primary" type="submit">
+                    Salva evento
+                </button>
+            </form>
+        `
+    })}
     `;
 }
