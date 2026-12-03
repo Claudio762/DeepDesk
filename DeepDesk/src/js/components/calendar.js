@@ -68,15 +68,33 @@ export function createCalendarEvents(date, events = []) {
 
     const eventContent = dayEvents.length
         ? dayEvents.map((event) => `
-            <article class="calendar-event" data-event-id="${escapeHTML(event.id)}">
-                <div class="calendar-event-indicator"></div>
+        <article class="calendar-event" data-event-id="${escapeHTML(event.id)}">
+            <div class="calendar-event-indicator"></div>
 
-                <div class="calendar-event-info">
-                    <h4>${escapeHTML(event.title)}</h4>
-                    ${event.description
-                        ? `<p>${escapeHTML(event.description)}</p>`
-                        : ''}
-                </div>
+            <div class="calendar-event-info">
+                <h4>${escapeHTML(event.title)}</h4>
+
+                ${event.description
+                    ? `<p>${escapeHTML(event.description)}</p>`
+                : ''}
+            </div>
+        <div class="calendar-event-actions">
+            <button
+                class="button button-ghost"
+                type="button"
+                data-event-edit="${escapeHTML(event.id)}"
+            >
+                Modifica
+            </button>
+
+            <button
+                class="button button-ghost"
+                    type="button"
+                    data-event-delete="${escapeHTML(event.id)}"
+                >
+                    Elimina
+                </button>
+            </div>
             </article>
         `).join('')
         : `
@@ -202,6 +220,7 @@ export function createCalendar({
         description: 'Aggiungi un evento al tuo calendario.',
         content: `
             <form class="calendar-event-form" data-calendar-event-form>
+                <input type="hidden" name="eventId" value="">
                 <div class="input-group">
                     <label for="calendar-event-title">Titolo</label>
                     <input

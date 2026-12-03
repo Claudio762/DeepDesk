@@ -1,7 +1,8 @@
 import {
     addEvent,
     getEvents,
-    getEventsByDate
+    updateEvent,
+    deleteEvent
 } from '../utils/event-store.js';
 
 import {
@@ -62,6 +63,18 @@ function handleDaySelection(event) {
     const selectedDate = dayButton.dataset.calendarDay;
     calendar.dataset.selectedDate = selectedDate;
 
+    const form = document.querySelector(
+        '[data-calendar-event-form]'
+    );
+
+    if (form) {
+        form.reset();
+        form.elements.eventId.value = '';
+
+        form.querySelector('[type="submit"]').textContent =
+        'Salva evento';
+    }
+
     const [year, month] = selectedDate.split('-').map(Number);
     updateCalendar(
         calendar,
@@ -78,6 +91,71 @@ function handleDaySelection(event) {
     openModal('calendar-event-modal');
 }
 
+function handleEventEdit(event) {
+    const editButton = event.target.closest('[data-event-edit]');
+
+    if (!editButton) return;
+
+    const eventId = editButton.dataset.eventEdit;
+    const selectedEvent = getEvents().find(
+        (item) => item.id === eventId
+    );
+
+    if (!selectedEvent) return;
+
+    const form = document.querySelector(
+        '[data-calendar-event-form]'
+    );
+
+    if (!form) return;
+
+    form.elements.eventId.value = selectedEvent.id;
+    form.elements.title.value = selectedEvent.title;
+    form.elements.description.value = selectedEvent.description;
+    form.elements.date.value = selectedEvent.date;
+
+    form.querySelector('[type="submit"]').textContent =
+        'Salva modifiche';
+
+    openModal('calendar-event-modal');
+}
+
+function handleEventDelete(event) {
+    const deleteButton = event.target.closest('[data-event-delete]');
+
+    if (!deleteButton) return;
+
+    const eventId = deleteButton.dataset.eventDelete;
+
+    const confirmed = window.confirm(
+        'Vuoi davvero eliminare questo evento?'
+    );
+
+    if (!confirmed) return;
+
+    const success = deleteEvent(eventId);
+
+    if (!success) {
+        showToast({
+            message: 'Impossibile eliminare l’evento.',
+            type: 'error'
+        });
+
+        return;
+    }
+
+    const calendar = document.querySelector('[data-calendar]');
+
+    if (calendar) {
+        updateCalendar(calendar, getCalendarDate(calendar));
+    }
+
+    showToast({
+        message: 'Evento eliminato.',
+        type: 'success'
+    });
+}
+
 function handleEventFormSubmit(event) {
     const form = event.target.closest(
         '[data-calendar-event-form]'
@@ -89,11 +167,17 @@ function handleEventFormSubmit(event) {
 
     const formData = new FormData(form);
 
-    const success = addEvent({
-        title: formData.get('title'),
-        description: formData.get('description'),
-        date: formData.get('date')
-    });
+    const eventData = {
+    title: formData.get('title'),
+    description: formData.get('description'),
+    date: formData.get('date')
+    };
+
+    const eventId = formData.get('eventId');
+
+    const success = eventId
+    ? updateEvent(eventId, eventData)
+    : addEvent(eventData);
 
     if (!success) {
         showToast({
@@ -120,6 +204,8 @@ function handleEventFormSubmit(event) {
     }
 
     form.reset();
+    form.querySelector('[type="submit"]').textContent =
+    'Salva evento';
     closeModal();
 
     showToast({
@@ -190,6 +276,8 @@ function handleCalendarClick(event) {
 export function initializeCalendarManager() {
     document.addEventListener('click', handleCalendarClick);
     document.addEventListener('click', handleDaySelection);
+    document.addEventListener('click', handleEventEdit);
+    document.addEventListener('click', handleEventDelete);
     document.addEventListener('submit', handleEventFormSubmit);
 
     return {
