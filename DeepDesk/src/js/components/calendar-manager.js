@@ -11,9 +11,12 @@ import {
     getDateKey
 } from '../utils/date.js';
 
-import { openModal, closeModal } from './modal-manager.js';
-import { showToast } from './toast-manager.js';
+import {
+    openModal,
+    closeModal
+} from './modal-manager.js';
 
+import { showToast } from './toast-manager.js';
 
 import {
     createCalendarContent,
