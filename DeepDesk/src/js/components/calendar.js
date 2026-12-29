@@ -111,9 +111,19 @@ export function createCalendarEvents(date, events = []) {
                     <h3>Impegni</h3>
                     <p>${escapeHTML(formattedDate)}</p>
                 </div>
-                <span class="calendar-events-count">
-                    ${dayEvents.length}
-                </span>
+                                <div class="calendar-events-tools">
+                    <span class="calendar-events-count">
+                        ${dayEvents.length}
+                    </span>
+
+                    <button
+                        class="button button-primary"
+                        type="button"
+                        data-event-new="${escapeHTML(dateKey)}"
+                    >
+                        + Nuovo
+                    </button>
+                </div>
             </div>
 
             <div class="calendar-events-list">
