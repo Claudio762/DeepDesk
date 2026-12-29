@@ -4,7 +4,7 @@ const STATIC_FILES = [
     '/',
     '/manifest.webmanifest',
     '/favicon.svg',
-    '/icon.svg'
+    '/logo.svg'
 ];
 
 self.addEventListener('install', (event) => {
