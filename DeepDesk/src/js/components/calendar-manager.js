@@ -53,41 +53,50 @@ function updateCalendar(calendar, date) {
         })
     );
 }
-
 function handleDaySelection(event) {
     const dayButton = event.target.closest('[data-calendar-day]');
+
     if (!dayButton) return;
+
     const calendar = dayButton.closest('[data-calendar]');
+
     if (!calendar) return;
+
     const selectedDate = dayButton.dataset.calendarDay;
+
     calendar.dataset.selectedDate = selectedDate;
 
-    const form = document.querySelector(
-        '[data-calendar-event-form]'
-    );
-
-    if (form) {
-        form.reset();
-        form.elements.eventId.value = '';
-
-        form.querySelector('[type="submit"]').textContent =
-        'Salva evento';
-    }
-
     const [year, month] = selectedDate.split('-').map(Number);
+
     updateCalendar(
         calendar,
         new Date(year, month - 1, 1)
     );
+}
 
-    const dateInput = document.querySelector(
-        '#calendar-event-date'
+function openNewEventForm(dateKey) {
+    const form = document.querySelector(
+        '[data-calendar-event-form]'
     );
-    if (dateInput) {
-        dateInput.value = selectedDate;
-    }
+
+    if (!form) return;
+
+    form.reset();
+    form.elements.eventId.value = '';
+    form.elements.date.value = dateKey;
+
+    form.querySelector('[type="submit"]').textContent =
+        'Salva evento';
 
     openModal('calendar-event-modal');
+}
+
+function handleNewEventClick(event) {
+    const newButton = event.target.closest('[data-event-new]');
+
+    if (!newButton) return;
+
+    openNewEventForm(newButton.dataset.eventNew);
 }
 
 function handleEventEdit(event) {
@@ -278,7 +287,7 @@ export function initializeCalendarManager() {
     document.addEventListener('click', handleEventEdit);
     document.addEventListener('click', handleEventDelete);
     document.addEventListener('submit', handleEventFormSubmit);
-
+        document.addEventListener('click', handleNewEventClick);
     return {
         updateCalendar
     };
