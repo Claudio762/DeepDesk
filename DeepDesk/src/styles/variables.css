@@ -75,6 +75,13 @@
 
     /* Interaction */
     --touch-target-min: 44px;
+    /* Alias usati dai componenti */
+    --color-forest-green: var(--color-forest);
+    --color-text: var(--color-text-primary);
+    --color-text-tertiary: var(--color-text-muted);
+    --color-surface-hover: var(--color-surface-secondary);
+    --radius-button: var(--radius-md);
+    --size-touch-target: var(--touch-target-min);
 
 }
 
