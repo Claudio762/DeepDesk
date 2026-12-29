@@ -946,3 +946,19 @@ textarea.input {
         animation: none;
     }
 }
+
+/* =========================================
+   LISTA IMPEGNI: contatore e pulsante nuovo
+========================================= */
+
+.calendar-events-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+}
+
+.calendar-events-tools .button {
+    min-height: 36px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+}
