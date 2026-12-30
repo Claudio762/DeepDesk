@@ -7,7 +7,7 @@ import {
 
 import { createModal } from './modal.js';
 
-function createDayCell(day, events) {
+function createDayCell(day, events, selectedDate) {
     const dayEvents = events.filter(
         (event) => event.date === day.key
     );
@@ -16,6 +16,7 @@ function createDayCell(day, events) {
         'calendar-day',
         day.isCurrentMonth ? '' : 'is-outside-month',
         day.isToday ? 'is-today' : '',
+        day.key === selectedDate ? 'is-selected' : '',
         dayEvents.length > 0 ? 'has-events' : ''
     ].filter(Boolean).join(' ');
 
@@ -135,7 +136,8 @@ export function createCalendarEvents(date, events = []) {
 
 export function createCalendarContent(
     date = new Date(),
-    events = []
+    events = [],
+    selectedDate = ''
 ) {
     const days = getCalendarDays(date);
 
@@ -156,7 +158,7 @@ export function createCalendarContent(
         .join('');
 
     const daysMarkup = days
-        .map((day) => createDayCell(day, events))
+        .map((day) => createDayCell(day, events, selectedDate))
         .join('');
 
     return `
@@ -220,7 +222,7 @@ export function createCalendar({
         data-current-month="${getMonthKey(date)}"
         data-selected-date="${getDateKey(date)}"
     >
-        ${createCalendarContent(date, events)}
+                ${createCalendarContent(date, events, getDateKey(date))}
 
         ${createCalendarEvents(date, events)}
     </div>

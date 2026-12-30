@@ -962,3 +962,27 @@ textarea.input {
     padding: 0.4rem 0.75rem;
     font-size: 0.8rem;
 }
+
+
+/* =========================================
+   GIORNO SELEZIONATO
+========================================= */
+
+.calendar-day.is-selected {
+    background: var(--color-primary-soft);
+}
+
+.calendar-day.is-selected .calendar-day-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 2rem;
+    height: 2rem;
+
+    border-radius: var(--radius-full);
+
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+    font-weight: 700;
+}

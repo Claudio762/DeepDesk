@@ -37,7 +37,7 @@ function updateCalendar(calendar, date) {
     calendar.dataset.currentMonth = getMonthKey(date);
 
     calendar.innerHTML = `
-        ${createCalendarContent(date, events)}
+                ${createCalendarContent(date, events, calendar.dataset.selectedDate)}
         ${createCalendarEvents(
             calendar.dataset.selectedDate || getDateKey(date),
             events
@@ -264,6 +264,7 @@ function handleCalendarClick(event) {
     }
 
     if (todayButton) {
+                calendar.dataset.selectedDate = getDateKey(new Date());
         updateCalendar(calendar, new Date());
 
         return;
@@ -287,7 +288,7 @@ export function initializeCalendarManager() {
     document.addEventListener('click', handleEventEdit);
     document.addEventListener('click', handleEventDelete);
     document.addEventListener('submit', handleEventFormSubmit);
-        document.addEventListener('click', handleNewEventClick);
+    document.addEventListener('click', handleNewEventClick);
     return {
         updateCalendar
     };
